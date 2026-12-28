@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Bedrock guardrail for the support-ticket triage assistant (OWN CONTRIBUTION; structure
+  adapted from rav94/ai-signal-insight-action-workshop, MIT). Used twice per ticket:
+  ApplyGuardrail on the redacted input, and guardrailConfig on the Converse call.
+Parameters:
+  PolicyRevision:
+    Type: String
+    Default: '1'
+    Description: Bump to publish a new immutable guardrail version after a policy change.
+Resources:
+  TriageGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Ref AWS::StackName
+      Description: Blocks abuse, prompt attacks and credentials; anonymises personal data.
+      BlockedInputMessaging: This ticket was held for human review by the content policy.
+      BlockedOutputsMessaging: The generated note was withheld by the content policy.
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: INSULTS, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: SEXUAL, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: VIOLENCE, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: MISCONDUCT, InputStrength: MEDIUM, OutputStrength: HIGH}
+          # Prompt-attack filtering applies to input only; output strength must be NONE.
+          - {Type: PROMPT_ATTACK, InputStrength: HIGH, OutputStrength: NONE}
+      WordPolicyConfig:
+        ManagedWordListsConfig:
+          - Type: PROFANITY
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          # Personal data is masked so the FM can still write a useful note.
+          - {Type: NAME, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: EMAIL, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: PHONE, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: ADDRESS, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: IP_ADDRESS, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          # Credentials and card numbers must never be processed at all (the app redacts them first;
+          # this is the second line of defence).
+          - {Type: AWS_ACCESS_KEY, Action: BLOCK, InputEnabled: true, InputAction: BLOCK, OutputEnabled: true, OutputAction: BLOCK}
+          - {Type: AWS_SECRET_KEY, Action: BLOCK, InputEnabled: true, InputAction: BLOCK, OutputEnabled: true, OutputAction: BLOCK}
+          - {Type: PASSWORD, Action: BLOCK, InputEnabled: true, InputAction: BLOCK, OutputEnabled: true, OutputAction: BLOCK}
+          - {Type: CREDIT_DEBIT_CARD_NUMBER, Action: BLOCK, InputEnabled: true, InputAction: BLOCK, OutputEnabled: true, OutputAction: BLOCK}
+        RegexesConfig:
+          - Name: platform-api-key
+            Description: Live or test API keys of the platform (sk_live_..., pk_test_...)
+            Pattern: '(sk|pk|rk)_(live|test)_[A-Za-z0-9]{16,}'
+            Action: BLOCK
+          - Name: json-web-token
+            Description: Bearer JWTs pasted into tickets
+            Pattern: 'eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}'
+            Action: BLOCK
+  TriageGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt TriageGuardrail.GuardrailId
+      Description: !Sub 'Triage guardrail policy revision ${PolicyRevision}'
+Outputs:
+  GuardrailId:
+    Value: !GetAtt TriageGuardrail.GuardrailId
+  GuardrailVersion:
+    Value: !GetAtt TriageGuardrailVersion.Version
+  GuardrailArn:
+    Value: !GetAtt TriageGuardrail.GuardrailArn

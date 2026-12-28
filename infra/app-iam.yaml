@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Least-privilege identity for the triage application (OWN CONTRIBUTION). It can invoke
+  exactly one SageMaker endpoint, call Claude models through Bedrock, and apply exactly
+  one guardrail - nothing else. Engineers assume this role instead of using admin keys.
+Parameters:
+  EndpointName:
+    Type: String
+    Default: support-triage-ai
+  GuardrailId:
+    Type: String
+    Description: GuardrailId output of the guardrail stack.
+Resources:
+  TriageAppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:root'
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: TriageRuntime
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: InvokeApprovedEndpointOnly
+                Effect: Allow
+                Action: sagemaker:InvokeEndpoint
+                Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:endpoint/${EndpointName}'
+              - Sid: ClaudeThroughBedrock
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource:
+                  # Global cross-Region inference profiles route to the model in any Region.
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.claude-*'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/*anthropic.claude-*'
+              - Sid: ApplyTriageGuardrailOnly
+                Effect: Allow
+                Action: bedrock:ApplyGuardrail
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:guardrail/${GuardrailId}'
+Outputs:
+  TriageAppRoleArn:
+    Value: !GetAtt TriageAppRole.Arn
