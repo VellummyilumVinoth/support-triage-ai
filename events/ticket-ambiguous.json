@@ -1,0 +1,1 @@
+{"ticketId": "T-1006", "subject": "401 after plan change", "message": "After we changed our subscription plan, calls to the payments API fail with 401 and the invoice looks different too."}

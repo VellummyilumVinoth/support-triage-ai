@@ -1,0 +1,1 @@
+{"ticketId": "T-1003", "subject": "Invoice export flow drops records", "message": "The invoice export flow fails with a mapping error after yesterday's release. The failing payload contained the test card 4111 1111 1111 1111 and was sent from 10.20.30.40. Messages are piling up in the dead letter queue."}
