@@ -1,0 +1,241 @@
+text,label
+Quick question: Latency on the payments API jumped to several seconds after yesterday's release. Thanks.,api_gateway
+Our API calls are throttled because the account was moved to the free plan. This is blocking us.,billing_account
+The usage report does not match the amount charged. Thanks.,billing_account
+Custom domain for the GraphQL endpoint shows a TLS certificate error in production. Can you check?,api_gateway
+Connector for the SAP connector flow reports connection refused to the target system. Thanks.,integration_runtime
+Following up: Access tokens expire after five minutes instead of one hour in our US region.,identity_access
+"Hi team, The HR onboarding flow fails because the target API returns 504 for the last two hours. This is blocking us.",integration_runtime
+Tax amount on the invoice is wrong for our country. Please help.,billing_account
+"Hi team, The Shopify order sync is stuck in retry and messages are piling up in our EU region.",integration_runtime
+Urgent: Please explain the overage fee on our latest invoice.,billing_account
+"Hi team, API calls to our public REST API fail with 401 after rotating the key since this morning.",identity_access
+Urgent: Please explain the overage fee on our latest invoice. Can you check?,billing_account
+Token is valid but the gateway still rejects calls to the payments API. Thanks.,api_gateway
+"Hi team, Login to the billing page of our internal dashboard fails with an SSO error. Ticket raised by our ops team.",identity_access
+"Hi team, Data transformation in the order-to-ERP integration converts dates to the wrong timezone. Ticket raised by our ops team.",integration_runtime
+"Hello, How do we cancel the add-on we no longer use.",billing_account
+Following up: Our API calls are throttled because the account was moved to the free plan. Please help.,billing_account
+The Shopify order sync cannot read the file from the SFTP location after yesterday's release. Can you check?,integration_runtime
+OAuth token requests for the mobile backend API fail with invalid_client in our EU region. Please advise.,identity_access
+Users cannot log in to the admin console with SSO since this morning. Can you check?,identity_access
+Connector for the order-to-ERP integration reports connection refused to the target system. Can you check?,integration_runtime
+Logs for the SAP connector flow are missing in the observability view. Please advise.,integration_runtime
+Following up: Dead letter queue for the Kafka consumer integration is filling up in the dev environment. Thanks.,integration_runtime
+Quick question: Our credit card payment failed and the account shows suspended.,billing_account
+A former employee still has admin access to the customer portal. Thanks.,identity_access
+Need a copy of last quarter's invoices for our finance team.,billing_account
+"Hi team, Please explain the overage fee on our latest invoice. Please help.",billing_account
+"Hello, Token is valid but the gateway still rejects calls to the GraphQL endpoint. Please advise.",api_gateway
+Need to rotate client secrets for the GraphQL endpoint after a security review. Thanks.,identity_access
+Connector for the invoice export flow reports connection refused to the target system. Thanks.,integration_runtime
+Urgent: Login to the billing page of the customer portal fails with an SSO error. Please help.,identity_access
+Urgent: The invoice export flow processes duplicate messages after a restart. Can you check?,integration_runtime
+"Urgent: Role based permissions are not applied, read-only users can edit in the mobile app.",identity_access
+"Hello, We were charged twice for the monthly subscription. Can you check?",billing_account
+Urgent: The scheduled trigger for the Salesforce sync flow did not run for the last two hours. Thanks.,integration_runtime
+OAuth token requests for our webhook API fail with invalid_client in our US region. Can you check?,identity_access
+Latency on our public REST API jumped to several seconds since the maintenance window. This is blocking us.,api_gateway
+"Hello, API calls to the partner API fail with 401 after rotating the key for the last two hours.",identity_access
+Quick question: OAuth token requests for our webhook API fail with invalid_client in our EU region.,identity_access
+Quick question: Need to rotate client secrets for the GraphQL endpoint after a security review.,identity_access
+Urgent: Spike arrest policy rejects bursts on our public REST API in production. Can you check?,api_gateway
+"Hi team, Our webhook API is returning 502 Bad Gateway in our EU region right now. Please advise.",api_gateway
+Quick question: Logs for the order-to-ERP integration are missing in the observability view. Ticket raised by our ops team.,integration_runtime
+"Hi team, We were charged twice for the monthly subscription.",billing_account
+"Hello, Logs for the SAP connector flow are missing in the observability view. Please help.",integration_runtime
+"Hi team, API analytics dashboard shows no traffic for the GraphQL endpoint intermittently since Monday although calls succeed. Can you check?",api_gateway
+Quick question: A former employee still has admin access to the mobile app.,identity_access
+Following up: The Shopify order sync cannot read the file from the SFTP location since this morning.,integration_runtime
+Following up: Connector for the invoice export flow reports connection refused to the target system. Ticket raised by our ops team.,integration_runtime
+JWT signature validation fails for tokens issued in our EU region. Thanks.,identity_access
+"Hello, API calls to our public REST API fail with 401 after rotating the key for the last two hours. Can you check?",identity_access
+Quick question: Data transformation in the order-to-ERP integration converts dates to the wrong timezone. This is blocking us.,integration_runtime
+"Hello, Invoice shows charges for the HR onboarding flow executions that failed. Can you check?",billing_account
+Requests to the order API return 429 Too Many Requests after yesterday's release even though we are under our quota.,api_gateway
+"Hi team, Login to the billing page of our internal dashboard fails with an SSO error.",identity_access
+We think an API key for the mobile backend API was leaked in a public repository and need it revoked. Ticket raised by our ops team.,identity_access
+Following up: Billing contact needs to be changed to our finance department. Please help.,billing_account
+"Hi team, We want to upgrade our plan to include more API calls.",billing_account
+Urgent: The Salesforce sync flow is stuck in retry and messages are piling up in production. Can you check?,integration_runtime
+"Hello, We published a new version of the mobile backend API but the gateway still routes to the old backend.",identity_access
+MFA codes are not being accepted when signing in to our internal dashboard.,identity_access
+Urgent: CORS preflight fails for the GraphQL endpoint when called from the mobile app. Please advise.,api_gateway
+Following up: Token is valid but the gateway still rejects calls to the order API.,api_gateway
+The nightly CSV import cannot authenticate to the target system after the token change. Please advise.,integration_runtime
+Custom domain for the inventory API shows a TLS certificate error in staging. This is blocking us.,api_gateway
+The invoice shows usage for the mobile backend API that we did not consume.,billing_account
+Urgent: MFA codes are not being accepted when signing in to our internal dashboard. This is blocking us.,identity_access
+"Hi team, CORS preflight fails for the inventory API when called from the customer portal. This is blocking us.",api_gateway
+Quick question: The SAP connector flow fails with a mapping error since this morning. Thanks.,integration_runtime
+Quick question: The invoice shows usage for the GraphQL endpoint that we did not consume. Can you check?,billing_account
+Urgent: We were billed for production although it was deleted last month. Thanks.,billing_account
+The invoice shows usage for the inventory API that we did not consume. Can you check?,billing_account
+"Hi team, Our API calls are throttled because the account was moved to the free plan. This is blocking us.",billing_account
+API calls to the payments API fail with 401 after rotating the key right now. This is blocking us.,identity_access
+"Hi team, Memory usage of the runtime running the order-to-ERP integration keeps growing until it crashes. Please help.",integration_runtime
+"Hello, Please explain the overage fee on our latest invoice. Ticket raised by our ops team.",billing_account
+Urgent: Token is valid but the gateway still rejects calls to our webhook API. This is blocking us.,api_gateway
+"Hi team, API analytics dashboard shows no traffic for our webhook API for the last two hours although calls succeed. Please advise.",api_gateway
+"Hi team, Gateway timeout 504 when calling our public REST API from the customer portal since the maintenance window. Please advise.",integration_runtime
+"Hi team, The Salesforce sync flow cannot authenticate to the target system after the token change. Ticket raised by our ops team.",integration_runtime
+Our API calls are throttled because the account was moved to the free plan.,billing_account
+The order-to-ERP integration processes duplicate messages after a restart.,integration_runtime
+"Quick question: After the plan upgrade, our webhook API returns 429 errors in staging. Can you check?",api_gateway
+"Hi team, The mobile backend API is returning 502 Bad Gateway in production right now.",api_gateway
+Access tokens expire after five minutes instead of one hour in our EU region.,identity_access
+Urgent: The invoice export flow cannot authenticate to the target system after the token change. Please advise.,integration_runtime
+Quick question: Latency on our webhook API jumped to several seconds after yesterday's release. Please advise.,api_gateway
+Following up: A former employee still has admin access to our internal dashboard. Please advise.,identity_access
+"Hello, API calls to the order API fail with 401 after rotating the key for the last two hours. Can you check?",identity_access
+"Hi team, Our API calls are throttled because the account was moved to the free plan.",billing_account
+Password reset emails for the mobile app are not arriving. Can you check?,identity_access
+"Hello, Suspicious login attempts from unknown locations on our admin account for the last two hours.",identity_access
+"Hello, Invoice shows charges for the nightly CSV import executions that failed.",billing_account
+"Hello, The API proxy for our webhook API drops the Authorization header before reaching our backend.",api_gateway
+"Hello, Gateway timeout 504 when calling the partner API from the customer portal since this morning. Please help.",api_gateway
+Urgent: Token is valid but the gateway still rejects calls to the partner API. Please help.,api_gateway
+Urgent: The API proxy for the GraphQL endpoint drops the Authorization header before reaching our backend.,api_gateway
+JWT signature validation fails for tokens issued in our EU region.,billing_account
+Following up: We think an API key for the mobile backend API was leaked in a public repository and need it revoked. Please advise.,identity_access
+"Hi team, The Salesforce sync flow fails with a mapping error since this morning. Please help.",integration_runtime
+Following up: OAuth token requests for the order API fail with invalid_client in staging. Ticket raised by our ops team.,api_gateway
+"Hi team, SAML assertion is rejected by the identity provider right now. Thanks.",identity_access
+The invoice export flow cannot authenticate to the target system after the token change. Ticket raised by our ops team.,integration_runtime
+The SAP connector flow drops records with special characters in the customer name field.,integration_runtime
+"Hello, Deployment of the Salesforce sync flow to the dev environment fails with a build error.",integration_runtime
+Following up: Gateway timeout 504 when calling the mobile backend API from the customer portal after yesterday's release. Can you check?,api_gateway
+Urgent: The usage report does not match the amount charged. Thanks.,billing_account
+"Hello, Billing contact needs to be changed to our finance department.",billing_account
+Our public REST API is returning 502 Bad Gateway in our US region since this morning. Thanks.,api_gateway
+Following up: Requesting a quote for an annual enterprise contract. Please advise.,billing_account
+Urgent: API analytics dashboard shows no traffic for the inventory API for the last two hours although calls succeed. Can you check?,api_gateway
+Following up: Gateway timeout 504 when calling the payments API from the admin console since the maintenance window.,identity_access
+"Hello, Need a copy of last quarter's invoices for our finance team.",billing_account
+Quick question: API analytics dashboard shows no traffic for our webhook API since the maintenance window although calls succeed. Thanks.,api_gateway
+Urgent: Dead letter queue for the HR onboarding flow is filling up in our EU region. Please help.,integration_runtime
+Following up: Dead letter queue for the Salesforce sync flow is filling up in our EU region. This is blocking us.,integration_runtime
+Following up: Billing contact needs to be changed to our finance department. Thanks.,billing_account
+Gateway timeout 504 when calling the order API from the mobile app intermittently since Monday. Please advise.,api_gateway
+Quick question: Requesting a quote for an annual enterprise contract. Please help.,billing_account
+"Hi team, The invoice export flow drops records with special characters in the customer name field. Please advise.",integration_runtime
+Quick question: Users cannot log in to the customer portal with SSO right now. Thanks.,identity_access
+Quick question: The inventory API is returning 502 Bad Gateway in the dev environment right now. This is blocking us.,api_gateway
+"Hello, Token is valid but the gateway still rejects calls to the payments API. Thanks.",api_gateway
+Urgent: We want to upgrade our plan to include more API calls. Please advise.,billing_account
+Need a copy of last quarter's invoices for our finance team. Please help.,billing_account
+Following up: Requesting a quote for an annual enterprise contract. Ticket raised by our ops team.,billing_account
+Urgent: Token is valid but the gateway still rejects calls to the GraphQL endpoint. Please advise.,api_gateway
+Following up: A former employee still has admin access to our internal dashboard.,identity_access
+Following up: We were charged twice for the monthly subscription. This is blocking us.,billing_account
+Deployment of the invoice export flow to the dev environment fails with a build error. Can you check?,integration_runtime
+"Hello, The Shopify order sync cannot authenticate to the target system after the token change.",integration_runtime
+Logs for the Kafka consumer integration are missing in the observability view. Can you check?,integration_runtime
+Following up: The API proxy for the partner API drops the Authorization header before reaching our backend. Please help.,api_gateway
+"Hi team, Our API calls are throttled because the account was moved to the free plan. Please help.",billing_account
+Quick question: Billing contact needs to be changed to our finance department.,billing_account
+Quick question: The API proxy for the partner API drops the Authorization header before reaching our backend. Ticket raised by our ops team.,api_gateway
+Quick question: The scheduled trigger for the Kafka consumer integration did not run after yesterday's release. Please advise.,integration_runtime
+Quick question: Suspicious login attempts from unknown locations on our admin account after yesterday's release. Please help.,identity_access
+"Hi team, Data transformation in the order-to-ERP integration converts dates to the wrong timezone. Can you check?",integration_runtime
+"Hi team, Spike arrest policy rejects bursts on our public REST API in our EU region. This is blocking us.",integration_runtime
+"Hi team, Billing contact needs to be changed to our finance department. This is blocking us.",billing_account
+Please explain the overage fee on our latest invoice. Can you check?,billing_account
+Urgent: Token is valid but the gateway still rejects calls to the payments API.,api_gateway
+The Shopify order sync drops records with special characters in the customer name field. Can you check?,integration_runtime
+Urgent: Tax amount on the invoice is wrong for our country. Please help.,billing_account
+Logs for the SAP connector flow are missing in the observability view. This is blocking us.,billing_account
+Quick question: SAML assertion is rejected by the identity provider after yesterday's release. Thanks.,identity_access
+"Following up: After the plan upgrade, the payments API returns 429 errors in the dev environment. Please advise.",api_gateway
+"Hello, Logs for the SAP connector flow are missing in the observability view. Ticket raised by our ops team.",integration_runtime
+"Hi team, API calls to the order API fail with 401 after rotating the key intermittently since Monday.",identity_access
+Following up: Tax amount on the invoice is wrong for our country. Thanks.,billing_account
+Invoice shows charges for the HR onboarding flow executions that failed. Can you check?,billing_account
+Quick question: Suspicious login attempts from unknown locations on our admin account for the last two hours. This is blocking us.,identity_access
+MFA codes are not being accepted when signing in to our internal dashboard. This is blocking us.,identity_access
+Quick question: Rate limiting policy on the mobile backend API is throttling legitimate traffic in the dev environment.,api_gateway
+Rate limiting policy on the GraphQL endpoint is throttling legitimate traffic in the dev environment. Please advise.,api_gateway
+SAML assertion is rejected by the identity provider right now. This is blocking us.,identity_access
+Urgent: The Salesforce sync flow is stuck in retry and messages are piling up in our EU region.,integration_runtime
+Urgent: Memory usage of the runtime running the order-to-ERP integration keeps growing until it crashes.,integration_runtime
+"Hello, The API proxy for the inventory API drops the Authorization header before reaching our backend. Please advise.",api_gateway
+Urgent: Suspicious login attempts from unknown locations on our admin account since the maintenance window. Please advise.,identity_access
+Urgent: The GraphQL endpoint is returning 502 Bad Gateway in the dev environment since the maintenance window. Can you check?,api_gateway
+"Hello, Response caching on the inventory API serves stale data right now.",api_gateway
+"Role based permissions are not applied, read-only users can edit in the mobile app. Please advise.",integration_runtime
+"Hello, Custom domain for our public REST API shows a TLS certificate error in staging. Ticket raised by our ops team.",api_gateway
+Urgent: The invoice export flow fails because the target API returns 504 right now. Please help.,integration_runtime
+The HR onboarding flow cannot authenticate to the target system after the token change. This is blocking us.,integration_runtime
+We published a new version of our webhook API but the gateway still routes to the old backend. Ticket raised by our ops team.,api_gateway
+The scheduled trigger for the Kafka consumer integration did not run right now. This is blocking us.,integration_runtime
+Requests to our public REST API return 429 Too Many Requests since this morning even though we are under our quota.,api_gateway
+Following up: The HR onboarding flow cannot read the file from the SFTP location right now.,integration_runtime
+Following up: The SAP connector flow processes duplicate messages after a restart. Thanks.,integration_runtime
+"Hi team, Login to the billing page of the admin console fails with an SSO error. Please help.",identity_access
+Password reset emails for the admin console are not arriving. Please help.,identity_access
+The nightly CSV import is stuck in retry and messages are piling up in our EU region. Can you check?,integration_runtime
+"Hello, Data transformation in the Salesforce sync flow converts dates to the wrong timezone.",integration_runtime
+Quick question: Spike arrest policy rejects bursts on the payments API in our US region. Please help.,api_gateway
+Following up: MFA codes are not being accepted when signing in to the admin console.,identity_access
+The nightly CSV import is stuck in retry and messages are piling up in production. Can you check?,integration_runtime
+Following up: Password reset emails for the customer portal are not arriving.,identity_access
+"Hello, How do we cancel the add-on we no longer use. This is blocking us.",billing_account
+Dead letter queue for the SAP connector flow is filling up in staging. This is blocking us.,integration_runtime
+MFA codes are not being accepted when signing in to the admin console. This is blocking us.,identity_access
+Urgent: Suspicious login attempts from unknown locations on our admin account intermittently since Monday.,identity_access
+"Hi team, Access tokens expire after five minutes instead of one hour in production. Thanks.",api_gateway
+Urgent: The order-to-ERP integration drops records with special characters in the customer name field.,integration_runtime
+"Hello, JWT signature validation fails for tokens issued in production. Can you check?",identity_access
+Following up: Our credit card payment failed and the account shows suspended. Thanks.,billing_account
+"Hi team, Requesting a quote for an annual enterprise contract. Thanks.",billing_account
+Urgent: A former employee still has admin access to the admin console.,identity_access
+Quick question: Need to rotate client secrets for our webhook API after a security review. Please advise.,identity_access
+Urgent: Password reset emails for the admin console are not arriving. Can you check?,identity_access
+"Hello, Spike arrest policy rejects bursts on the inventory API in production. Ticket raised by our ops team.",api_gateway
+Following up: The API proxy for the payments API drops the Authorization header before reaching our backend. Thanks.,api_gateway
+Following up: The nightly CSV import cannot read the file from the SFTP location after yesterday's release. Ticket raised by our ops team.,integration_runtime
+"Hello, Latency on our public REST API jumped to several seconds since this morning. This is blocking us.",api_gateway
+Following up: Access tokens expire after five minutes instead of one hour in our EU region. Thanks.,identity_access
+"Hello, Dead letter queue for the Kafka consumer integration is filling up in staging.",integration_runtime
+Following up: Invoice shows charges for the nightly CSV import executions that failed. Please advise.,integration_runtime
+The usage report does not match the amount charged. Please help.,billing_account
+"Hi team, Connector for the SAP connector flow reports connection refused to the target system. Can you check?",integration_runtime
+Quick question: Requesting a quote for an annual enterprise contract. Ticket raised by our ops team.,billing_account
+Please explain the overage fee on our latest invoice. This is blocking us.,billing_account
+"Hello, After the plan upgrade, the partner API returns 429 errors in our US region. Can you check?",api_gateway
+Token is valid but the gateway still rejects calls to the GraphQL endpoint. Can you check?,api_gateway
+Following up: We were charged twice for the monthly subscription. Ticket raised by our ops team.,billing_account
+Following up: How do we cancel the add-on we no longer use. This is blocking us.,billing_account
+"Hi team, The scheduled trigger for the Shopify order sync did not run for the last two hours. This is blocking us.",integration_runtime
+Quick question: Password reset emails for the mobile app are not arriving.,identity_access
+We published a new version of the inventory API but the gateway still routes to the old backend.,api_gateway
+Quick question: Need a copy of last quarter's invoices for our finance team. Ticket raised by our ops team.,billing_account
+Urgent: Our credit card payment failed and the account shows suspended. This is blocking us.,billing_account
+The Salesforce sync flow fails because the target API returns 504 after yesterday's release.,integration_runtime
+"Hello, Connector for the HR onboarding flow reports connection refused to the target system.",integration_runtime
+The API proxy for the mobile backend API drops the Authorization header before reaching our backend. Please help.,api_gateway
+"Hi team, Our API calls are throttled because the account was moved to the free plan. Ticket raised by our ops team.",billing_account
+Memory usage of the runtime running the Shopify order sync keeps growing until it crashes. Ticket raised by our ops team.,integration_runtime
+A former employee still has admin access to our internal dashboard. Please advise.,identity_access
+Urgent: We think an API key for the GraphQL endpoint was leaked in a public repository and need it revoked. Thanks.,identity_access
+We want to upgrade our plan to include more API calls. Please help.,billing_account
+Suspicious login attempts from unknown locations on our admin account intermittently since Monday. This is blocking us.,identity_access
+"Hello, Gateway timeout 504 when calling the partner API from the mobile app since the maintenance window. Ticket raised by our ops team.",api_gateway
+"Hi team, The usage report does not match the amount charged.",billing_account
+Quick question: Our API calls are throttled because the account was moved to the free plan. Please advise.,billing_account
+"Hello, We published a new version of the GraphQL endpoint but the gateway still routes to the old backend.",api_gateway
+"Hi team, Token is valid but the gateway still rejects calls to our public REST API. Ticket raised by our ops team.",api_gateway
+The invoice shows usage for the partner API that we did not consume. This is blocking us.,billing_account
+Quick question: Data transformation in the HR onboarding flow converts dates to the wrong timezone. Please advise.,integration_runtime
+"Hello, Logs for the order-to-ERP integration are missing in the observability view. This is blocking us.",integration_runtime
+"Role based permissions are not applied, read-only users can edit in the admin console.",identity_access
+How do we cancel the add-on we no longer use. Please help.,billing_account
+"Hi team, Latency on the payments API jumped to several seconds after yesterday's release. Can you check?",api_gateway
+"After the plan upgrade, the GraphQL endpoint returns 429 errors in our US region.",api_gateway
+Following up: The SAP connector flow fails because the target API returns 504 intermittently since Monday. Thanks.,integration_runtime
+The API proxy for the mobile backend API drops the Authorization header before reaching our backend. Ticket raised by our ops team.,api_gateway
+Tax amount on the invoice is wrong for our country. Thanks.,billing_account
+"Hello, Suspicious login attempts from unknown locations on our admin account since this morning. Ticket raised by our ops team.",identity_access
+Login to the billing page of our internal dashboard fails with an SSO error. Please help.,identity_access
+Quick question: Users cannot log in to the mobile app with SSO since the maintenance window.,identity_access
+The usage report does not match the amount charged.,billing_account

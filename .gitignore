@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+artifacts/
+.aws-sam/
+.DS_Store
+# Local settings and anything that could hold credentials - never commit
+.env
+*.pem
+credentials*
+*accessKeys*.csv
+
+# generated submission bundle
+docs/submission/*.zip

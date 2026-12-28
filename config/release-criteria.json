@@ -1,0 +1,23 @@
+{
+  "description": "Registration gate for the ticket-routing classifier. Every condition must hold for the SageMaker pipeline to register a candidate. scripts/pipeline-definition.py and src/gate.py both read this file, so the cloud gate and the local failure test use the same thresholds.",
+  "conditions": [
+    {
+      "name": "MinimumMacroF1",
+      "metric": "multiclass_classification_metrics.macro_f1.value",
+      "threshold": 0.80,
+      "why": "Overall routing quality across all four resolver teams, robust to class imbalance."
+    },
+    {
+      "name": "MinimumIdentityRecall",
+      "metric": "multiclass_classification_metrics.identity_access_recall.value",
+      "threshold": 0.80,
+      "why": "Identity/security tickets (leaked keys, account takeover) are the costliest to misroute, so their recall has its own floor."
+    },
+    {
+      "name": "MinimumClassRecall",
+      "metric": "multiclass_classification_metrics.min_class_recall.value",
+      "threshold": 0.60,
+      "why": "No single team may be starved of its tickets, even if the average looks good."
+    }
+  ]
+}
