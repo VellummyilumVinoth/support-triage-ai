@@ -1,0 +1,45 @@
+# FM integration: normal ticket -> AUTO_ROUTED, FM note, outputValidation PASSED
+# Command: python -m triage --offline events/ticket-normal.json
+# ----
+{"event": "pii.redacted", "ticketId": "T-1001", "counts": {}}
+{"event": "ml.classified", "ticketId": "T-1001", "team": "api_gateway", "score": 0.8162, "modelVersion": "local-v1", "latencyMs": 4}
+{"event": "guardrail.input", "ticketId": "T-1001", "decision": "NONE", "findings": []}
+{"event": "fm.result", "ticketId": "T-1001", "status": "OK", "outputGuardrail": "NOT_CONFIGURED", "detail": "", "attempts": 1, "latencyMs": 0}
+{"event": "ticket.triaged", "ticketId": "T-1001", "status": "AUTO_ROUTED", "queue": "api_gateway", "priority": "P3", "noteSource": "foundation_model", "degraded": []}
+{
+  "ticketId": "T-1001",
+  "status": "AUTO_ROUTED",
+  "queue": "api_gateway",
+  "priority": "P3",
+  "ml": {
+    "team": "api_gateway",
+    "score": 0.8162,
+    "runnerUp": {
+      "team": "identity_access",
+      "score": 0.077
+    },
+    "modelVersion": "local-v1"
+  },
+  "note": {
+    "summary": "Offline mock summary of the redacted ticket for rehearsal.",
+    "customerImpact": "Impact estimated by the offline mock.",
+    "handoverNote": "Generated offline without calling Bedrock. Placeholders such as [EMAIL_1] stay masked.",
+    "severity": "sev3",
+    "suggestedTeam": "api_gateway",
+    "nextSteps": [
+      "Confirm scope with the customer",
+      "Check recent changes for the affected component"
+    ],
+    "securityRisk": false
+  },
+  "noteSource": "foundation_model",
+  "safety": {
+    "redactedTypes": {},
+    "inputGuardrail": "NONE",
+    "inputFindings": [],
+    "outputGuardrail": "NOT_CONFIGURED",
+    "outputValidation": "PASSED"
+  },
+  "degraded": [],
+  "reasons": []
+}

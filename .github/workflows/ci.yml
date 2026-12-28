@@ -1,0 +1,42 @@
+# CI for every pull request and push to main (no AWS credentials needed).
+# Container contract job adapted from rav94/sagemaker-ai-signal-to-action-workshop (MIT).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests-and-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests (redaction, output validation, Bedrock adapter, triage flow, gate)
+        run: python -m pytest -q
+      - name: Registration gate failure test (good candidate passes, broken candidate rejected)
+        run: bash scripts/local-gate-test.sh
+      - name: Check shell scripts
+        run: for script in scripts/*.sh; do bash -n "$script"; done
+
+  container-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and test training, evaluation and serving containers
+        run: bash scripts/smoke-containers.sh

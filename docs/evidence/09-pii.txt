@@ -1,0 +1,52 @@
+# PII protection: emails, phone, API key, AWS key, address redacted BEFORE any model; note keeps placeholders only
+# Command: python -m triage --offline events/ticket-identity-pii.json
+# ----
+{"event": "pii.redacted", "ticketId": "T-1002", "counts": {"PHONE": 1, "AWS_ACCESS_KEY": 1, "EMAIL": 1, "API_KEY": 1}}
+{"event": "ml.classified", "ticketId": "T-1002", "team": "identity_access", "score": 0.5085, "modelVersion": "local-v1", "latencyMs": 1}
+{"event": "guardrail.input", "ticketId": "T-1002", "decision": "NONE", "findings": []}
+{"event": "fm.result", "ticketId": "T-1002", "status": "OK", "outputGuardrail": "NOT_CONFIGURED", "detail": "", "attempts": 1, "latencyMs": 0}
+{"event": "ticket.triaged", "ticketId": "T-1002", "status": "HUMAN_REVIEW", "queue": "triage_review", "priority": "P1", "noteSource": "foundation_model", "degraded": []}
+{
+  "ticketId": "T-1002",
+  "status": "HUMAN_REVIEW",
+  "queue": "triage_review",
+  "priority": "P1",
+  "ml": {
+    "team": "identity_access",
+    "score": 0.5085,
+    "runnerUp": {
+      "team": "billing_account",
+      "score": 0.1699
+    },
+    "modelVersion": "local-v1"
+  },
+  "note": {
+    "summary": "Offline mock summary of the redacted ticket for rehearsal.",
+    "customerImpact": "Impact estimated by the offline mock.",
+    "handoverNote": "Generated offline without calling Bedrock. Placeholders such as [EMAIL_1] stay masked.",
+    "severity": "sev1",
+    "suggestedTeam": "identity_access",
+    "nextSteps": [
+      "Confirm scope with the customer",
+      "Check recent changes for the affected component"
+    ],
+    "securityRisk": true
+  },
+  "noteSource": "foundation_model",
+  "safety": {
+    "redactedTypes": {
+      "PHONE": 1,
+      "AWS_ACCESS_KEY": 1,
+      "EMAIL": 1,
+      "API_KEY": 1
+    },
+    "inputGuardrail": "NONE",
+    "inputFindings": [],
+    "outputGuardrail": "NOT_CONFIGURED",
+    "outputValidation": "PASSED"
+  },
+  "degraded": [],
+  "reasons": [
+    "classifier confidence 0.5085 below 0.55"
+  ]
+}

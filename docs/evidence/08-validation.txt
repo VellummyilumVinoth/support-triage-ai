@@ -1,0 +1,46 @@
+# Output validation: invalid FM JSON -> INVALID_OUTPUT after one corrective retry; ticket still routed by ML
+# Command: TRIAGE_FAULT=fm_invalid_json python -m triage --offline events/ticket-normal.json
+# ----
+{"event": "pii.redacted", "ticketId": "T-1001", "counts": {}}
+{"event": "ml.classified", "ticketId": "T-1001", "team": "api_gateway", "score": 0.8162, "modelVersion": "local-v1", "latencyMs": 1}
+{"event": "guardrail.input", "ticketId": "T-1001", "decision": "NONE", "findings": []}
+{"event": "fm.result", "ticketId": "T-1001", "status": "INVALID_OUTPUT", "outputGuardrail": "NOT_CONFIGURED", "detail": "model output is not a single JSON object", "attempts": 2, "latencyMs": 0}
+{"event": "ticket.triaged", "ticketId": "T-1001", "status": "AUTO_ROUTED", "queue": "api_gateway", "priority": "P3", "noteSource": "fallback_template", "degraded": ["foundation_model:INVALID_OUTPUT"]}
+{
+  "ticketId": "T-1001",
+  "status": "AUTO_ROUTED",
+  "queue": "api_gateway",
+  "priority": "P3",
+  "ml": {
+    "team": "api_gateway",
+    "score": 0.8162,
+    "runnerUp": {
+      "team": "identity_access",
+      "score": 0.077
+    },
+    "modelVersion": "local-v1"
+  },
+  "note": {
+    "summary": "AI summary unavailable (INVALID_OUTPUT).",
+    "handoverNote": "Redacted excerpt: Subject: 429 errors on the order API Requests to the order API return 429 Too Many Requests since this morning even though we are well under our quota. Production traffic from the mobile app is failing.",
+    "nextSteps": [
+      "Read the original ticket in the helpdesk",
+      "Confirm severity manually"
+    ]
+  },
+  "noteSource": "fallback_template",
+  "safety": {
+    "redactedTypes": {},
+    "inputGuardrail": "NONE",
+    "inputFindings": [],
+    "outputGuardrail": "NOT_CONFIGURED",
+    "outputValidation": "INVALID_OUTPUT"
+  },
+  "degraded": [
+    "foundation_model:INVALID_OUTPUT"
+  ],
+  "reasons": [
+    "model output is not a single JSON object",
+    "routed by the ML model alone; AI note replaced by fallback template"
+  ]
+}

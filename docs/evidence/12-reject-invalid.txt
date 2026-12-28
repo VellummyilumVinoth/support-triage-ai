@@ -1,0 +1,18 @@
+# Input validation: malformed ticket REJECTED early
+# Command: python -m triage --offline events/ticket-invalid.json
+# ----
+{"event": "ticket.rejected", "ticketId": "T-920a088e", "reason": "invalid_shape"}
+{
+  "ticketId": "T-920a088e",
+  "status": "REJECTED",
+  "queue": "none",
+  "priority": "P3",
+  "ml": null,
+  "note": null,
+  "noteSource": "none",
+  "safety": {},
+  "degraded": [],
+  "reasons": [
+    "message must be a non-empty string"
+  ]
+}

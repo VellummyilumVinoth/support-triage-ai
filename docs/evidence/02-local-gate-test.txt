@@ -1,0 +1,17 @@
+# Brief requirement: a local test proving a failing candidate is NOT registered.
+# Good model passes the three thresholds; a label-shuffled model is rejected.
+# Command: bash scripts/local-gate-test.sh
+# ----
+== Candidate good-candidate 
+  [PASS] MinimumMacroF1: 0.9498 >= 0.8
+  [PASS] MinimumIdentityRecall: 0.9286 >= 0.8
+  [PASS] MinimumClassRecall: 0.9286 >= 0.6
+Gate decision for good-candidate: REGISTER (PendingManualApproval)
+
+== Candidate broken-candidate (degraded: shuffle_labels)
+  [FAIL] MinimumMacroF1: 0.3099 >= 0.8
+  [FAIL] MinimumIdentityRecall: 0.2143 >= 0.8
+  [FAIL] MinimumClassRecall: 0.2143 >= 0.6
+Gate decision for broken-candidate: REJECT (RejectBelowThreshold - not registered)
+
+Gate test passed: the good candidate registers, the broken candidate is rejected before the Model Registry.
