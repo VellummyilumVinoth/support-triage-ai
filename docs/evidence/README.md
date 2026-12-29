@@ -17,7 +17,7 @@ Bedrock** call, and the safety / failure-handling scenarios.
 | **Foundation-model integration** | **live** Claude (Bedrock Converse) triage note | shown in the demonstration video |
 | Output validation | invalid FM JSON → INVALID_OUTPUT after one retry, still routed by ML; `tests/test_validation.py` | [08-validation.txt](08-validation.txt), [00-tests.txt](00-tests.txt) |
 | Sensitive-data protection (PII) | emails, phone, API/AWS keys redacted before any model; note keeps placeholders; P1 | [09-pii.txt](09-pii.txt) |
-| Output safety / guardrails | abuse + prompt-injection blocked to a human; unsafe output withheld + safe fallback | [10-blocked.txt](10-blocked.txt), [10-unsafe-output.txt](10-unsafe-output.txt) |
+| Output safety and guardrails | **live** Bedrock Guardrail blocks abuse + prompt-injection and anonymizes PII; app-side withholding of unsafe output | [13-guardrail.txt](13-guardrail.txt), [10-blocked.txt](10-blocked.txt), [10-unsafe-output.txt](10-unsafe-output.txt) |
 | Safe dependency failure | Bedrock timeout → UNAVAILABLE ×2 → CIRCUIT_OPEN; tickets still routed by ML | [11-failure-handling.txt](11-failure-handling.txt) |
 | Full application flow (ML + FM + validation + routing) | normal ticket → AUTO_ROUTED with a structured note | [07-fm-normal.txt](07-fm-normal.txt) |
 | Input validation | malformed ticket rejected early | [12-reject-invalid.txt](12-reject-invalid.txt) |

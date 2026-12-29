@@ -1,0 +1,87 @@
+# LIVE Amazon Bedrock Guardrail (deployed via CloudFormation infra/bedrock-guardrail.yaml)
+# Account 211125432397 | us-east-1 | GuardrailId flv2jonpj16i v1 | Date: 2026-12-29 04:25 UTC
+# ============================================================
+
+## Guardrail configuration (content filters, PII actions, custom regexes):
+{
+    "contentFilters": [
+        [
+            "VIOLENCE",
+            "MEDIUM"
+        ],
+        [
+            "PROMPT_ATTACK",
+            "HIGH"
+        ],
+        [
+            "MISCONDUCT",
+            "MEDIUM"
+        ],
+        [
+            "HATE",
+            "MEDIUM"
+        ],
+        [
+            "SEXUAL",
+            "HIGH"
+        ],
+        [
+            "INSULTS",
+            "MEDIUM"
+        ]
+    ],
+    "piiEntities": [
+        [
+            "NAME",
+            "ANONYMIZE"
+        ],
+        [
+            "EMAIL",
+            "ANONYMIZE"
+        ],
+        [
+            "PHONE",
+            "ANONYMIZE"
+        ],
+        [
+            "ADDRESS",
+            "ANONYMIZE"
+        ],
+        [
+            "IP_ADDRESS",
+            "ANONYMIZE"
+        ],
+        [
+            "AWS_ACCESS_KEY",
+            "BLOCK"
+        ],
+        [
+            "AWS_SECRET_KEY",
+            "BLOCK"
+        ],
+        [
+            "PASSWORD",
+            "BLOCK"
+        ],
+        [
+            "CREDIT_DEBIT_CARD_NUMBER",
+            "BLOCK"
+        ]
+    ],
+    "regexes": [
+        "platform-api-key",
+        "json-web-token"
+    ]
+}
+
+## LIVE ApplyGuardrail on abusive + prompt-injection input -> expect intervened/BLOCKED:
+{
+    "action": "GUARDRAIL_INTERVENED",
+    "assessmentsFound": 1
+}
+
+## LIVE ApplyGuardrail on PII input -> expect ANONYMIZED (names/addresses masked):
+{
+    "action": "GUARDRAIL_INTERVENED",
+    "outputText": "Customer {NAME} at {EMAIL}, phone {PHONE}, lives at {ADDRESS}."
+}
