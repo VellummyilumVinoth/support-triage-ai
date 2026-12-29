@@ -11,7 +11,7 @@ Bedrock** call, and the safety / failure-handling scenarios.
 | Cloud ML pipeline (train → evaluate → gate → register) | `scripts/pipeline-definition.py`, `scripts/deploy.sh`, `infra/pipeline.yaml` | repo |
 | Evaluation gate + local failure test | good candidate registers; label-shuffled model (0.31 macro-F1) rejected; `tests/test_gate.py` | [02-local-gate-test.txt](02-local-gate-test.txt), [00-tests.txt](00-tests.txt) |
 | Model registry, versioning, manual approval | `support-triage-ai-registry` v1 — registered then **Approved** (live) | see demo / [05-authenticated-inference.txt](05-authenticated-inference.txt) |
-| Separate CI/CD deployment workflow | `.github/workflows/deploy-approved.yml`; `ci.yml` green on GitHub Actions | repo |
+| Separate CI/CD deployment workflow | `.github/workflows/deploy-approved.yml` (OIDC, no stored keys) + `ci.yml` green on GitHub Actions; the deploy step **refuses unapproved packages** | [14-cd-approval-gate.txt](14-cd-approval-gate.txt) |
 | **Authenticated inference + 403** | **live** signed `invoke-endpoint` (correct routing) + unsigned request → HTTP 403 | [05-authenticated-inference.txt](05-authenticated-inference.txt) |
 | Rollback strategy + verification | `scripts/rollback.sh`; decision note "Rollback and verification" | repo |
 | **Foundation-model integration** | **live** Claude (Bedrock Converse) triage note | shown in the demonstration video |

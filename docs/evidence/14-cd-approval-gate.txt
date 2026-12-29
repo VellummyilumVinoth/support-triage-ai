@@ -1,0 +1,14 @@
+# CD approval gate (scripts/deploy-approved.sh) - the separate deploy step refuses unapproved packages
+# Account 211125432397 | us-east-1 | Date: 2026-12-29 05:08 UTC
+# ============================================================
+
+## Attempt to deploy the UNAPPROVED v2 package -> BLOCKED (exit 3):
+Deployment blocked: the package must be Approved and Completed (found PendingManualApproval / Completed).
+(script exited non-zero: deployment correctly blocked)
+
+## The APPROVED v1 package is the one deployed and serving (see 05-authenticated-inference.txt):
+{
+    "version": "1",
+    "approval": "Approved",
+    "status": "Completed"
+}
