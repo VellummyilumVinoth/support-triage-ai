@@ -14,7 +14,8 @@ resolver team quickly. This prototype:
 
 | Document | What it covers |
 |---|---|
-| [Technical decision note](docs/technical-decision-note.md) | One page: architecture, release criteria, FM safety, failure handling, rollback |
+| [Proposal](docs/proposal.pdf) | One-paragraph use-case proposal (PDF) |
+| [Technical decision note](docs/technical-decision-note.pdf) | One page: architecture, release criteria, FM safety, failure handling, rollback (PDF) |
 | [Architecture diagram](docs/architecture/architecture.png) | System diagram ([Mermaid source](docs/architecture/architecture.mmd)) |
 | [Evidence](docs/evidence/README.md) | Supporting evidence: logs and captured command output |
 
