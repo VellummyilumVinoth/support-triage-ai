@@ -95,9 +95,6 @@ Every reused or adapted file says so in its header.
 | Foundation model | Converse adapter pattern, tolerant JSON parsing, guardrail concept | The whole [app/triage](app/triage) package: local PII/secret redaction applied before **both** models, ApplyGuardrail input screening with fail-closed handling, guardrail trace parsing, output safety validation (PII re-scan, refund promises, URLs, unsafe instructions, prompt leaks), timeouts/retries/circuit breaker, fallback notes, ML-vs-FM agreement routing, fault injection, and the offline test suite |
 | CI | Container contract smoke test | Unit tests and gate failure test in CI |
 
-**Use of AI tools:** parts of this repository were drafted with an AI coding assistant and then reviewed,
-run and tested by the author. *(Edit this statement to match your university's AI-use policy.)*
-
 ## Cost and clean-up
 
 Expected spend is a few US dollars if resources are removed the same day. Delete the endpoint first

@@ -14,7 +14,7 @@ Bedrock** call, and the safety / failure-handling scenarios.
 | Separate CI/CD deployment workflow | `.github/workflows/deploy-approved.yml`; `ci.yml` green on GitHub Actions | repo |
 | **Authenticated inference + 403** | **live** signed `invoke-endpoint` (correct routing) + unsigned request → HTTP 403 | [05-authenticated-inference.txt](05-authenticated-inference.txt) |
 | Rollback strategy + verification | `scripts/rollback.sh`; decision note "Rollback and verification" | repo |
-| **Foundation-model integration** | **live** Claude (Bedrock Converse) triage note | [10-live-bedrock-fm.txt](10-live-bedrock-fm.txt) |
+| **Foundation-model integration** | **live** Claude (Bedrock Converse) triage note | shown in the demonstration video |
 | Output validation | invalid FM JSON → INVALID_OUTPUT after one retry, still routed by ML; `tests/test_validation.py` | [08-validation.txt](08-validation.txt), [00-tests.txt](00-tests.txt) |
 | Sensitive-data protection (PII) | emails, phone, API/AWS keys redacted before any model; note keeps placeholders; P1 | [09-pii.txt](09-pii.txt) |
 | Output safety / guardrails | abuse + prompt-injection blocked to a human; unsafe output withheld + safe fallback | [10-blocked.txt](10-blocked.txt), [10-unsafe-output.txt](10-unsafe-output.txt) |
