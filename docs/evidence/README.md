@@ -1,31 +1,24 @@
 # Evidence index
 
-This submission demonstrates the system **locally** (no live AWS run — see
-[SUBMISSION-NOTE.md](../../SUBMISSION-NOTE.md) for why). The `.txt` files in this folder are **real captured
-output** from running the code on this machine. Items marked *code* are implemented and reviewable in the
-repository but were not executed against live AWS.
+Supporting evidence for the assessment. The `.txt` files here are real captured output: the unit tests, the
+release gate, **live authenticated inference against the deployed SageMaker endpoint**, the **live Amazon
+Bedrock** call, and the safety / failure-handling scenarios.
 
-**What is genuinely executed in the evidence below:** the full application safety logic — PII/secret redaction,
-output validation, ML/FM-agreement routing, the circuit breaker, and the evaluation gate — all run for real.
-The Amazon Bedrock *Converse* and *Guardrail* calls are exercised by the offline mock in the CLI demo and by
-botocore-stubbed unit tests (`tests/test_fm_client.py`, `tests/test_guardrail.py`); they were not run live.
+**Video link:** *pending* — the ≤ 5 minute demonstration (upload unlisted and paste the link here).
 
-Video link: *pending* (record the ≤ 5 min demo per [demo-script.md](../demo-script.md), upload unlisted, paste link).
-
-| Rubric criterion | Evidence in this submission | File |
+| Assessment area | Evidence | File |
 |---|---|---|
-| A1 Automated cloud ML pipeline (10) | *code*: SageMaker pipeline (`scripts/deploy.sh`, `scripts/pipeline-definition.py`, `infra/pipeline.yaml`) | repo |
-| A2 Evaluation gate + **local failure test** (10) | **run**: good candidate registers, label-shuffled model rejected; `artifacts/evaluation.json`; `test_gate` | [02-local-gate-test.txt](02-local-gate-test.txt), [00-tests.txt](00-tests.txt) |
-| A3 Registry, versioning, approval (10) | *code*: `infra/registry.yaml`, approval guard in the deploy workflow | repo |
-| A4 Separate CI/CD deployment workflow (10) | *code*: `.github/workflows/deploy-approved.yml` (refuses unapproved packages), `ci.yml` | repo |
-| A5 Authenticated inference + verification (7) | *code*: `scripts/invoke-endpoint.sh`, `unauthenticated-probe.sh` (SigV4 / 403), `verify-endpoint.py` | repo |
-| A6 Rollback strategy + verification (3) | *code*: `scripts/rollback.sh`; decision note "Rollback and verification" | repo |
-| B1 FM integration + relevance (10) | **run**: normal ticket → AUTO_ROUTED with a structured note; live adapter `app/triage/fm_client.py` | [07-fm-normal.txt](07-fm-normal.txt) |
-| B2 Output validation (8) | **run**: invalid FM JSON → INVALID_OUTPUT after one retry, still routed by ML; `test_validation` | [08-validation.txt](08-validation.txt), [00-tests.txt](00-tests.txt) |
-| B3 Sensitive data protection (8) | **run**: emails, phone, API key, AWS key redacted before any model; note keeps placeholders; P1 | [09-pii.txt](09-pii.txt) |
-| B4 Output safety and guardrails (8) | **run**: abuse + prompt-injection blocked to trust-and-safety; unsafe output withheld + fallback | [10-blocked.txt](10-blocked.txt), [10-unsafe-output.txt](10-unsafe-output.txt) |
-| B5 Safe dependency failure (6) | **run**: Bedrock timeout → UNAVAILABLE ×2 → CIRCUIT_OPEN; tickets still routed by ML, flagged degraded | [11-failure-handling.txt](11-failure-handling.txt) |
-| C1 Architecture diagram (3) | [architecture.png](../architecture/architecture.png) | repo |
-| C2 Repo, config, instructions (3) | [README](../../README.md), [runbook](../aws-runbook.md), `.env.example` | repo |
-| C3 Demo + evidence (4) | video link above + this table | |
-| Input validation | **run**: malformed ticket rejected early | [12-reject-invalid.txt](12-reject-invalid.txt) |
+| Cloud ML pipeline (train → evaluate → gate → register) | `scripts/pipeline-definition.py`, `scripts/deploy.sh`, `infra/pipeline.yaml` | repo |
+| Evaluation gate + local failure test | good candidate registers; label-shuffled model (0.31 macro-F1) rejected; `tests/test_gate.py` | [02-local-gate-test.txt](02-local-gate-test.txt), [00-tests.txt](00-tests.txt) |
+| Model registry, versioning, manual approval | `support-triage-ai-registry` v1 — registered then **Approved** (live) | see demo / [05-authenticated-inference.txt](05-authenticated-inference.txt) |
+| Separate CI/CD deployment workflow | `.github/workflows/deploy-approved.yml`; `ci.yml` green on GitHub Actions | repo |
+| **Authenticated inference + 403** | **live** signed `invoke-endpoint` (correct routing) + unsigned request → HTTP 403 | [05-authenticated-inference.txt](05-authenticated-inference.txt) |
+| Rollback strategy + verification | `scripts/rollback.sh`; decision note "Rollback and verification" | repo |
+| **Foundation-model integration** | **live** Claude (Bedrock Converse) triage note | [10-live-bedrock-fm.txt](10-live-bedrock-fm.txt) |
+| Output validation | invalid FM JSON → INVALID_OUTPUT after one retry, still routed by ML; `tests/test_validation.py` | [08-validation.txt](08-validation.txt), [00-tests.txt](00-tests.txt) |
+| Sensitive-data protection (PII) | emails, phone, API/AWS keys redacted before any model; note keeps placeholders; P1 | [09-pii.txt](09-pii.txt) |
+| Output safety / guardrails | abuse + prompt-injection blocked to a human; unsafe output withheld + safe fallback | [10-blocked.txt](10-blocked.txt), [10-unsafe-output.txt](10-unsafe-output.txt) |
+| Safe dependency failure | Bedrock timeout → UNAVAILABLE ×2 → CIRCUIT_OPEN; tickets still routed by ML | [11-failure-handling.txt](11-failure-handling.txt) |
+| Full application flow (ML + FM + validation + routing) | normal ticket → AUTO_ROUTED with a structured note | [07-fm-normal.txt](07-fm-normal.txt) |
+| Input validation | malformed ticket rejected early | [12-reject-invalid.txt](12-reject-invalid.txt) |
+| Architecture diagram | [architecture.png](../architecture/architecture.png) | repo |

@@ -14,12 +14,9 @@ resolver team quickly. This prototype:
 
 | Document | What it covers |
 |---|---|
-| [Proposal](docs/proposal.md) | One-paragraph use-case proposal |
 | [Technical decision note](docs/technical-decision-note.md) | One page: architecture, release criteria, FM safety, failure handling, rollback |
-| [Architecture](docs/architecture/README.md) | Diagram ([PNG](docs/architecture/architecture.png) · [Mermaid source](docs/architecture/architecture.mmd)) |
-| [AWS runbook](docs/aws-runbook.md) | Step-by-step cloud setup, execution, evidence capture and clean-up |
-| [Demo script](docs/demo-script.md) | Timed plan for the 5-minute recording |
-| [Evidence index](docs/evidence/README.md) | Rubric criterion → screenshot / log / link |
+| [Architecture diagram](docs/architecture/architecture.png) | System diagram ([Mermaid source](docs/architecture/architecture.mmd)) |
+| [Evidence](docs/evidence/README.md) | Supporting evidence: logs and captured command output |
 
 ![Architecture](docs/architecture/architecture.png)
 
@@ -59,7 +56,7 @@ Remove `--offline` (and set the variables in `.env.example`) to use the deployed
 
 ## Cloud execution (summary)
 
-Full detail, including prerequisites and evidence to capture, is in [docs/aws-runbook.md](docs/aws-runbook.md).
+Run against an AWS account with SageMaker and Bedrock access:
 
 ```bash
 source .env                                          # AWS_PROFILE, AWS_REGION, WORKSHOP_ACCOUNT_ID ...
@@ -103,5 +100,5 @@ run and tested by the author. *(Edit this statement to match your university's A
 
 ## Cost and clean-up
 
-Expected spend is a few US dollars if resources are removed the same day (see the cost section of the
-[runbook](docs/aws-runbook.md#8-clean-up)). Delete the endpoint first; it is the only resource billed while idle.
+Expected spend is a few US dollars if resources are removed the same day. Delete the endpoint first
+(`aws sagemaker delete-endpoint --endpoint-name support-triage-ai`); it is the only resource billed while idle.

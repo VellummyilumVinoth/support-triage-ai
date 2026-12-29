@@ -12,3 +12,9 @@ credentials*
 
 # generated submission bundle
 docs/submission/*.zip
+
+# kept on disk, not in the repo
+docs/demo-script.md
+docs/proposal.md
+docs/submission/
+scripts/demo-fm.sh

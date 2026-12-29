@@ -1,0 +1,33 @@
+# LIVE authenticated inference against the APPROVED + DEPLOYED SageMaker endpoint
+# Account 211125432397 | region us-east-1 | endpoint support-triage-ai | Model Registry v1 (Approved)
+# Date: 2026-12-28 18:27 UTC
+# ================================================================
+
+## 1) Authenticated caller (requests are SigV4-signed by this IAM principal):
+{
+    "UserId": "AIDATCKAOOBGYHGZCHNE4",
+    "Account": "211125432397",
+    "Arn": "arn:aws:iam::211125432397:user/msc-deploy"
+}
+
+## 2) Endpoint InService:
+{
+    "Endpoint": "support-triage-ai",
+    "Status": "InService",
+    "Config": "support-triage-ai-config"
+}
+
+## AUTHENTICATED inference (sagemaker-runtime invoke-endpoint, SigV4) -- t1:
+   request: {"subject":"API gateway 429 errors","message":"Requests to the order API return 429 Too Many Requests since this morning even though we are under our quota"}
+   response: {"team": "api_gateway", "score": 0.8733, "runnerUp": {"team": "identity_access", "score": 0.0472}, "modelVersion": "v1"}
+
+## AUTHENTICATED inference (sagemaker-runtime invoke-endpoint, SigV4) -- t2:
+   request: {"subject":"SSO login failing","message":"Users cannot log in with SSO and OAuth token requests fail with invalid_client in production"}
+   response: {"team": "identity_access", "score": 0.8814, "runnerUp": {"team": "api_gateway", "score": 0.0574}, "modelVersion": "v1"}
+
+## AUTHENTICATED inference (sagemaker-runtime invoke-endpoint, SigV4) -- t3:
+   request: {"subject":"Double charged","message":"We were charged twice for the monthly subscription and need a correction on the invoice"}
+   response: {"team": "billing_account", "score": 0.9224, "runnerUp": {"team": "identity_access", "score": 0.0303}, "modelVersion": "v1"}
+
+## UNAUTHENTICATED probe (same endpoint, NO SigV4 signature) -> HTTP 403:
+   HTTP status: 403    body: {"message":"Missing Authentication Token"}
